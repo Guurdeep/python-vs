@@ -1,5 +1,7 @@
 # Face Recognition Attendance System
 
+![tests](https://github.com/Guurdeep/python-vs/actions/workflows/faceattendance.yml/badge.svg)
+
 A desktop app that registers students, learns their faces from the webcam and marks attendance for each class
 automatically. Python, Tkinter, OpenCV (YuNet detector + SFace recogniser), MySQL.
 
@@ -35,10 +37,18 @@ automatically. Python, Tkinter, OpenCV (YuNet detector + SFace recogniser), MySQ
 
 ## Tests and CI
 
-* `python -m pytest tests` runs 34 tests on a throw-away MySQL database named `face_recognizer_test`
+* `pip install -r requirements-dev.txt`, then `python -m pytest tests` runs the tests on a throw-away MySQL database named `face_recognizer_test`
   (created and dropped by the tests; your real database is never touched).
 * `.github/workflows/faceattendance.yml` (in the repository root) runs the tests on GitHub Actions with a MySQL service
   and builds a Windows app as a downloadable artifact.
+
+## Known limitations
+
+* The liveness check stops a photo, not a video replay of a person. For high-stakes use add a second factor.
+* Camera capture uses the Windows DirectShow backend, so live enrolment and sessions are Windows-only for now.
+* Accuracy depends on light and framing: the app rejects poor enrolment photos, but a poorly lit classroom still hurts matching.
+* Only an administrator can register faces; there is no self-service enrolment.
+* The two face models are downloaded from the public OpenCV model zoo on first use (about 39 MB).
 
 ## Notes
 
